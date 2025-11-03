@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAXY V23 Dashboard</title>
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+  body {
+    background: radial-gradient(circle at top, #0d001a, #000);
+    color: white;
+    overflow: hidden;
+  }
+
+  /* Fade Animation */
+  .fade {animation: fadeIn 0.6s ease-in-out;}
+  @keyframes fadeIn {from {opacity: 0;} to {opacity: 1;}}
+
+  /* LOGIN */
+  #login-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .login-box {
+    background: rgba(40, 0, 80, 0.8);
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 0 20px violet;
+    text-align: center;
+  }
+  .login-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .login-box button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: violet;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .login-box .buy {
+    background: linear-gradient(45deg, violet, #ff00ff);
+    color: black;
+    margin-top: 15px;
+  }
+
+  /* Dashboard Layout */
+  #dashboard, .page {display: none; height: 100vh; padding: 20px; text-align: center;}
+  #dashboard.active, .page.active {display: block;}
+
+  header {display: flex; justify-content: space-between; align-items: center;}
+  .menu, .user {font-size: 26px; cursor: pointer;}
+  .title {color: violet; font-size: 24px; margin-top: 10px;}
+  .subtitle {color: #aaa;}
+  .logo {width: 300px; height: 200px; border-radius: 15px; margin: 15px auto; display: block;}
+  .info {background: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; margin-bottom: 20px;}
+  .grid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;}
+  .icon-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .icon-box:hover {background: rgba(255,255,255,0.15);}
+  .server {background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-top: 20px; text-align: left;}
+
+  /* General Buttons & Inputs */
+  input, select, button {border: none; border-radius: 10px; padding: 10px; width: 80%; margin: 10px auto; display: block; text-align: center;}
+  button {background: violet; color: black; font-weight: bold; cursor: pointer;}
+  .back-btn {color: violet; margin-top: 20px; display: inline-block; cursor: pointer;}
+
+  /* Hacker Loading */
+  #loading-hacker {
+    display: none;
+    font-family: monospace;
+    color: lime;
+    background: black;
+    padding: 10px;
+    border-radius: 10px;
+    width: 80%;
+    height: 150px;
+    margin: 20px auto;
+    overflow-y: hidden;
+    box-shadow: 0 0 10px lime;
+    text-align: left;
+    white-space: pre-line;
+  }
+
+  /* Chat AI */
+  #chatBox {
+    background: black;
+    border-radius: 15px;
+    padding: 15px;
+    width: 85%;
+    margin: 10px auto;
+    height: 200px;
+    overflow-y: auto;
+    box-shadow: inset 0 0 10px violet;
+  }
+  .msg {padding: 8px 12px; border-radius: 10px; margin: 6px; max-width: 80%;}
+  .user-msg {background: violet; color: black; margin-left: auto;}
+  .ai-msg {background: rgba(255,255,255,0.1); color: #fff; margin-right: auto;}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-page" class="fade">
+  <div class="login-box">
+    <h2>GALAXY V23 LOGIN</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="pin" placeholder="PIN">
+    <button onclick="login()">LOGIN</button>
+    <button class="buy" onclick="window.open('https://t.me/GarielGeri')">BUY AKUN GALAXY</button>
+    <p id="error" style="color:red;font-size:14px;"></p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="fade">
+  <header>
+    <div class="menu" onclick="showPage('info-page')">&#9776;</div>
+    <div class="user" onclick="showPage('profile-page')">👤</div>
+  </header>
+  <h1 class="title">GALAXY V23</h1>
+  <p class="subtitle">GARIL ATTACKER</p>
+  <img src="https://files.catbox.moe/kxpijo.jpeg" class="logo">
+  <div class="info">GALAXY V23 - Explore the neon galaxy</div>
+  <div class="grid">
+    <div class="icon-box" onclick="showPage('attack-page')">⚡<br>ATTACK</div>
+    <div class="icon-box" onclick="showPage('music-page')">🎵<br>MUSIK</div>
+    <div class="icon-box" onclick="showPage('cekip-page')">🌐<br>CEK IP</div>
+    <div class="icon-box" onclick="window.open('https://www.youtube.com')">▶️<br>YOUTUBE</div>
+    <div class="icon-box" onclick="showPage('ai-page')">🤖<br>CHAT AI</div>
+    <div class="icon-box" onclick="showPage('profile-page')">👤<br>PROFILE</div>
+    <div class="icon-box" onclick="window.open('https://t.me/GarielGeri')">✉️<br>DEVELOPER</div>
+    <div class="icon-box" onclick="logout()">🔙<br>LOGOUT</div>
+  </div>
+  <div class="server">
+    <h3>Server Stats</h3>
+    <p>Online Users: <span id="online">15</span></p>
+    <p>Active Sender: <span id="sender">7</span></p>
+  </div>
+</div>
+
+<!-- ATTACK -->
+<div id="attack-page" class="page fade">
+  <h2>⚡ ATTACK MODE ⚡</h2>
+  <input type="text" id="target" placeholder="Input Nomor Target">
+  <select id="mode">
+    <option>Delay V1</option>
+    <option>Forclose Hard</option>
+    <option>Freze V4</option>
+    <option>Stuck Logo</option>
+  </select>
+  <button onclick="sendAttack()">SEND TO TARGET 🚀</button>
+  <div id="loading-hacker"></div>
+  <p id="result"></p>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<!-- MUSIK -->
+<div id="music-page" class="page fade">
+  <h2>🎵 GALAXY PLAYER</h2>
+  <audio id="musicPlayer" controls loop preload="auto">
+    <source src="https://files.catbox.moe/fkg951.mp3" type="audio/mpeg">
+  </audio>
+  <div style="margin-top:10px">
+    <button onclick="playMusic()">▶️ Play Musik</button>
+  </div>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<!-- CEK IP -->
+<div id="cekip-page" class="page fade">
+  <h2>🌐 CEK ID TELEGRAM</h2>
+  <input type="text" id="username" placeholder="Masukkan Username Telegram">
+  <button onclick="cekId()">Cek ID</button>
+  <p id="idResult"></p>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<!-- CHAT AI -->
+<div id="ai-page" class="page fade">
+  <h2>🤖 CHAT AI</h2>
+  <div id="chatBox"></div>
+  <input type="text" id="userMsg" placeholder="Ketik pesan...">
+  <button onclick="aiReply()">Kirim</button>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile-page" class="page fade">
+  <h2>👤 PROFILE</h2>
+  <img src="https://files.catbox.moe/kxpijo.jpeg" style="width:100px;height:100px;border-radius:50%;margin:10px;">
+  <p>GALAXY V23 - Pengguna Harus Setuju Untuk Menanggung Jawab Semua Resiko Yang Terkait Apabila Mengungkapkan Data Akun Kepada Pihak Ketiga/Orang Lain Manapun , Dan Sepenuhnya  Bertanggung Jawab Atas Konsekuensi Yang Terkait Menyerang Target Dan Penyalahgunaan Tersebut..
+Dengan Menyatakan Hal Ini Saya Pengembang Aplikasi (@GarielGeri) Tidak Bertanggung Jawab Apabila Pengguna Melakukan Kesalahan. Terimakasih Created by GARIL Attacker </p>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<!-- INFO -->
+<div id="info-page" class="page fade">
+  <h2>ℹ️ Tentang Aplikasi</h2>
+  <p>Aplikasi Galaxy V23 menghadirkan fitur Attack, Chat AI, Musik, dan Tools Telegram.Dengan mengakses dan mempergunakan layanan GALAXY V23, pengguna menyatakan bahwa setiap data pengguna merupakan Tanggung Jawab Penggunaan , serta pengguna memberikan persetujuan kepada GALAXY V23 untuk memperoleh, mengumpulkan, menyimpan, mengelola dan mempergunakan data tersebut sebagaimana tercantum dalam Kebijakan Privasi maupun Ketentuan Layanan APLIKASI ini</p>
+  <p>Developer: GarielGeri</p>
+  <div class="back-btn" onclick="backToDashboard()">⬅ Back</div>
+</div>
+
+<script>
+const idCache = {};
+
+function login(){
+  const email=document.getElementById('email').value;
+  const pin=document.getElementById('pin').value;
+  if(email==='wahyudifajri77@gmail.com' && pin==='092006'){
+    document.getElementById('login-page').style.display='none';
+    document.getElementById('dashboard').classList.add('active');
+    const player=document.getElementById('musicPlayer');
+    player.play().catch(()=>console.log('Autoplay dicegah'));
+  } else {
+    document.getElementById('error').innerText='Email atau PIN salah!';
+  }
+}
+
+function showPage(id){
+  document.querySelectorAll('.page, #dashboard').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function backToDashboard(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('dashboard').classList.add('active');
+}
+function logout(){location.reload();}
+
+function playMusic(){
+  const p=document.getElementById('musicPlayer'); p.play();
+}
+
+function cekId(){
+  const username=document.getElementById('username').value;
+  if(!username){document.getElementById('idResult').innerText='Masukkan username!';return;}
+  if(!idCache[username]) idCache[username]=Math.floor(Math.random()*900000000)+100000000;
+  document.getElementById('idResult').innerText=`ID Telegram @${username} : ${idCache[username]}`;
+}
+
+function aiReply(){
+  const userMsg=document.getElementById('userMsg').value.trim();
+  const chat=document.getElementById('chatBox');
+  if(!userMsg)return;
+  const u=document.createElement('div'); u.className='msg user-msg'; u.innerText=userMsg; chat.appendChild(u);
+  document.getElementById('userMsg').value='';
+  setTimeout(()=>{
+    const replies=[
+      "❄️𝐅𝐈𝐓𝐔𝐑 𝐌𝐀𝐒𝐈𝐇 𝐃𝐀𝐋𝐀𝐌 𝐏𝐄𝐍𝐆𝐄𝐌𝐁𝐀𝐍𝐆𝐀𝐍❄️😄"
+    ];
+    const ai=document.createElement('div');
+    ai.className='msg ai-msg';
+    ai.innerText=replies[Math.floor(Math.random()*replies.length)];
+    chat.appendChild(ai);
+    chat.scrollTop=chat.scrollHeight;
+  },800);
+}
+
+function sendAttack(){
+  const box=document.getElementById('loading-hacker');
+  const result=document.getElementById('result');
+  box.style.display='block'; box.innerText='';
+  result.innerText='';
+  let step=0;
+  const lines=[
+    "[CONNECTING TO SERVER...]",
+    "[ACCESS GRANTED ✅]",
+    "[INJECTING PAYLOAD...]",
+    "[TARGET LOCKED 🔒]",
+    "[SENDING SIGNAL >>>]",
+    "[PROCESSING DATA STREAM]",
+    "[EXECUTING ATTACK SEQUENCE]",
+    "[FINISHING...]"
+  ];
+  const interval=setInterval(()=>{
+    if(step<lines.length){
+      box.innerText+=lines[step]+"\n";
+      step++;
+    } else {
+      clearInterval(interval);
+      setTimeout(()=>{
+        box.style.display='none';
+        result.innerText='☠︎ SUCCESS SEND ATTACK ☠︎';
+      },500);
+    }
+  },2000);
+}
+
+setInterval(()=>{
+  document.getElementById('online').innerText=Math.floor(Math.random()*27)+3;
+  document.getElementById('sender').innerText=Math.floor(Math.random()*27)+3;
+},900000);
+</script>
+
+</body>
+</html>
